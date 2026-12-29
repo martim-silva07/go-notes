@@ -1,4 +1,4 @@
-name: Go-Notes CI
+name: Go-Notes CI/CD
 
 on:
   push:
@@ -30,3 +30,20 @@ jobs:
 
       - name: Run tests
         run: go test ./...
+
+  deploy:
+    name: Deploy to VM
+    needs: build
+    if: ${{ github.event_name == 'push' && vars.DEPLOY_TO_VM == 'true' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Execute deployment script through SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          port: ${{ secrets.VM_SSH_PORT }}
+          script: |
+            sudo -n bash /home/appuser/go-notes/deploy.sh
