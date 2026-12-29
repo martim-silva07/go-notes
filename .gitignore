@@ -1,0 +1,9 @@
+# Compiled application
+go-notes-app
+
+# Environment configuration
+.env
+config.env
+
+# Backup files
+*.dump

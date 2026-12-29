@@ -1,0 +1,32 @@
+name: Go-Notes CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Build application
+        run: go build -o go-notes-app .
+
+      - name: Run tests
+        run: go test ./...
