@@ -1,0 +1,11 @@
+.git
+.github
+go-notes-app
+
+.env
+.env.*
+!.env.example
+config.env
+caddy.env
+
+*.dump

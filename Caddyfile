@@ -1,0 +1,17 @@
+:80 {
+    handle_path /adminer/* {
+        basic_auth {
+            {$ADMINER_USER} {$ADMINER_PASSWORD_HASH}
+        }
+        reverse_proxy adminer:8080
+    }
+
+    handle /app/* {
+        reverse_proxy app:8080
+    }
+
+    handle {
+        root * /var/www/go-notes
+        file_server
+    }
+}

@@ -3,7 +3,10 @@ go-notes-app
 
 # Environment configuration
 .env
+.env.*
+!.env.example
 config.env
+caddy.env
 
 # Backup files
 *.dump
